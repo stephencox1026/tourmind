@@ -4,6 +4,9 @@ Seeds the offline demo (warehouse + doc index) on first boot, then loads the
 command-center UI. Local use: prefer `make ui` after `make demo`.
 
 Streamlit Cloud main file: ui/cloud_app.py
+
+Important: do not call Streamlit APIs here before loading streamlit_app.py —
+that file calls st.set_page_config() first, which must be the first st command.
 """
 
 from __future__ import annotations
@@ -11,7 +14,6 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
-import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +21,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 os.environ.setdefault("TOURMIND_OFFLINE", "true")
-
-import streamlit as st  # noqa: E402
 
 
 def _demo_ready() -> bool:
@@ -34,29 +34,18 @@ def _demo_ready() -> bool:
 def ensure_demo() -> None:
     if _demo_ready():
         return
-    with st.spinner("First boot — seeding TourMind offline demo…"):
-        print("==> TourMind first boot — seeding offline demo…", flush=True)
-        from scripts.seed_demo import main as seed_demo
+    print("==> TourMind first boot — seeding offline demo…", flush=True)
+    from scripts.seed_demo import main as seed_demo
 
-        seed_demo()
-
-
-def _load_app() -> None:
-    ensure_demo()
-    app_path = ROOT / "ui" / "streamlit_app.py"
-    spec = importlib.util.spec_from_file_location("tourmind_streamlit_app", app_path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Cannot load command center from {app_path}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["tourmind_streamlit_app"] = mod
-    spec.loader.exec_module(mod)
+    seed_demo()
 
 
-try:
-    _load_app()
-except Exception as exc:  # noqa: BLE001
-    st.set_page_config(page_title="TourMind — boot error", layout="centered")
-    st.error("TourMind failed to start on Streamlit Cloud.")
-    st.code(f"{type(exc).__name__}: {exc}")
-    st.code(traceback.format_exc())
-    raise
+ensure_demo()
+
+_APP = ROOT / "ui" / "streamlit_app.py"
+_spec = importlib.util.spec_from_file_location("tourmind_streamlit_app", _APP)
+if _spec is None or _spec.loader is None:
+    raise RuntimeError(f"Cannot load command center from {_APP}")
+_mod = importlib.util.module_from_spec(_spec)
+sys.modules["tourmind_streamlit_app"] = _mod
+_spec.loader.exec_module(_mod)
