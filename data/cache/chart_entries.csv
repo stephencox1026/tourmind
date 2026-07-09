@@ -1,0 +1,41 @@
+entry_id,chart_date,position,song,artist_name,artist_id,weeks_on_chart
+1,1999-01-16,1,...Baby One More Time,Britney Spears,art_britney,1
+2,1999-01-23,1,...Baby One More Time,Britney Spears,art_britney,2
+3,1999-02-06,1,...Baby One More Time,Britney Spears,art_britney,4
+4,1999-05-29,1,I Want It That Way,Backstreet Boys,art_backstreet,1
+5,1999-06-05,1,I Want It That Way,Backstreet Boys,art_backstreet,2
+6,1999-06-12,1,I Want It That Way,Backstreet Boys,art_backstreet,3
+7,1999-02-27,1,Believe,Cher,art_cher,1
+8,1999-03-06,1,Believe,Cher,art_cher,2
+9,1999-03-13,1,Believe,Cher,art_cher,3
+10,1999-04-17,1,No Scrubs,TLC,art_tlc,1
+11,1999-04-24,1,No Scrubs,TLC,art_tlc,2
+12,1999-05-01,1,No Scrubs,TLC,art_tlc,3
+13,1999-07-17,1,Genie In a Bottle,Christina Aguilera,art_christina,1
+14,1999-07-24,1,Genie In a Bottle,Christina Aguilera,art_christina,2
+15,1999-08-14,1,Genie In a Bottle,Christina Aguilera,art_christina,5
+16,1999-05-22,1,Livin' la Vida Loca,Ricky Martin,art_ricky,1
+17,1999-05-29,2,Livin' la Vida Loca,Ricky Martin,art_ricky,2
+18,1999-06-19,1,Livin' la Vida Loca,Ricky Martin,art_ricky,5
+19,1999-02-20,1,My Name Is,Eminem,art_eminem,1
+20,1999-03-06,3,My Name Is,Eminem,art_eminem,3
+21,1999-09-04,1,Smooth,Santana,art_santana,1
+22,1999-09-11,1,Smooth,Santana,art_santana,2
+23,1999-10-02,1,Smooth,Santana,art_santana,5
+24,1999-06-26,5,All Star,Smash Mouth,art_smash,4
+25,1999-08-07,2,All Star,Smash Mouth,art_smash,8
+26,1999-01-09,7,Slide,Goo Goo Dolls,art_goo,3
+27,1999-03-20,8,Slide,Goo Goo Dolls,art_goo,10
+28,1998-11-14,1,Doo Wop (That Thing),Lauryn Hill,art_beyonce,1
+29,1999-04-03,10,Bye Bye Bye,*NSYNC,art_nsync,2
+30,1999-04-10,4,Bye Bye Bye,*NSYNC,art_nsync,3
+31,1999-08-28,6,If You Had My Love,Jennifer Lopez,art_jlo,3
+32,1999-09-04,3,If You Had My Love,Jennifer Lopez,art_jlo,4
+33,1999-07-03,12,All The Small Things,Blink-182,art_blink,2
+34,1999-08-14,7,All The Small Things,Blink-182,art_blink,6
+35,1999-05-15,15,Man! I Feel Like a Woman!,Shania Twain,art_shania,1
+36,1999-06-05,9,Man! I Feel Like a Woman!,Shania Twain,art_shania,4
+37,1999-03-27,6,Say My Name,Destiny's Child,art_destiny,2
+38,1999-04-03,3,Say My Name,Destiny's Child,art_destiny,3
+39,1999-04-10,1,Say My Name,Destiny's Child,art_destiny,4
+40,1999-02-06,11,Hard Knock Life,Jay-Z,art_jayz,2

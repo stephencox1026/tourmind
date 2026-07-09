@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    paths:
+      - "tourmind/**"
+  pull_request:
+    paths:
+      - "tourmind/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tourmind
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: make demo
+      - run: make test
+      - run: make lint
+      - run: make eval

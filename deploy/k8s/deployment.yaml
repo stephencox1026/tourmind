@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tourmind-agent-v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tourmind
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: tourmind
+        version: v1
+    spec:
+      containers:
+        - name: api
+          image: tourmind:latest
+          ports:
+            - containerPort: 8504
+          env:
+            - name: TOURMIND_GRAPH_VARIANT
+              value: v1
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8504
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tourmind-agent-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tourmind
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: tourmind
+        version: v2
+    spec:
+      containers:
+        - name: api
+          image: tourmind:latest
+          ports:
+            - containerPort: 8504
+          env:
+            - name: TOURMIND_GRAPH_VARIANT
+              value: v2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tourmind
+spec:
+  selector:
+    app: tourmind
+  ports:
+    - port: 8504
+      targetPort: 8504

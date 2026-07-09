@@ -1,0 +1,31 @@
+show_id,artist_id,venue_id,show_date,tour_name,setlist_url
+show_001,art_britney,ven_msg,1999-07-08,...Baby One More Time Tour,https://setlist.fm/example/001
+show_002,art_britney,ven_staples,1999-07-16,...Baby One More Time Tour,https://setlist.fm/example/002
+show_003,art_britney,ven_arena_phx,1999-03-12,...Baby One More Time Tour,https://setlist.fm/example/003
+show_004,art_backstreet,ven_united,1999-08-22,Millennium Tour,https://setlist.fm/example/004
+show_005,art_backstreet,ven_msg,1999-09-05,Millennium Tour,https://setlist.fm/example/005
+show_006,art_backstreet,ven_o2,1999-10-14,Millennium Tour,https://setlist.fm/example/006
+show_007,art_nsync,ven_forum,1999-11-20,NSYNC in Concert,https://setlist.fm/example/007
+show_008,art_nsync,ven_dallas,1999-12-03,NSYNC in Concert,https://setlist.fm/example/008
+show_009,art_tlc,ven_atlanta,1999-05-18,FanMail Tour,https://setlist.fm/example/009
+show_010,art_tlc,ven_miami,1999-06-02,FanMail Tour,https://setlist.fm/example/010
+show_011,art_eminem,ven_united,1999-07-30,Slim Shady LP Tour,https://setlist.fm/example/011
+show_012,art_eminem,ven_arena_phx,1999-08-12,Slim Shady LP Tour,https://setlist.fm/example/012
+show_013,art_cher,ven_las_vegas,1999-04-08,Believe Tour,https://setlist.fm/example/013
+show_014,art_cher,ven_staples,1999-04-22,Believe Tour,https://setlist.fm/example/014
+show_015,art_santana,ven_msg,1999-10-28,Supernatural Tour,https://setlist.fm/example/015
+show_016,art_santana,ven_bercy,1999-11-15,Supernatural Tour,https://setlist.fm/example/016
+show_017,art_christina,ven_amway,1999-09-18,Christina Aguilera Tour,https://setlist.fm/example/017
+show_018,art_christina,ven_arena_phx,1999-09-25,Christina Aguilera Tour,https://setlist.fm/example/018
+show_019,art_ricky,ven_miami,1999-06-14,Livin la Vida Loca Tour,https://setlist.fm/example/019
+show_020,art_ricky,ven_o2,1999-07-01,Livin la Vida Loca Tour,https://setlist.fm/example/020
+show_021,art_blink,ven_denver,1999-08-05,Enema of the State Tour,https://setlist.fm/example/021
+show_022,art_blink,ven_seattle,1999-08-19,Enema of the State Tour,https://setlist.fm/example/022
+show_023,art_jlo,ven_msg,1999-10-10,On the 6 Promo Tour,https://setlist.fm/example/023
+show_024,art_destiny,ven_dallas,1999-04-30,The Writing's on the Wall Tour,https://setlist.fm/example/024
+show_025,art_destiny,ven_arena_bos,1999-05-14,The Writing's on the Wall Tour,https://setlist.fm/example/025
+show_026,art_britney,ven_denver,1999-04-02,...Baby One More Time Tour,https://setlist.fm/example/026
+show_027,art_backstreet,ven_arena_phx,1999-09-18,Millennium Tour,https://setlist.fm/example/027
+show_028,art_pearl_jam,ven_seattle,1998-05-16,Yield Tour,https://setlist.fm/example/028
+show_029,art_pearl_jam,ven_denver,1998-06-01,Yield Tour,https://setlist.fm/example/029
+show_030,art_smash,ven_las_vegas,1999-07-22,All Star Summer Tour,https://setlist.fm/example/030

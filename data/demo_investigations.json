@@ -1,0 +1,47 @@
+[
+  {
+    "id": "inv_phoenix_britney",
+    "title": "Phoenix underperformance — Britney Spears",
+    "priority": "high",
+    "status": "pending",
+    "source": "anomaly_detector",
+    "question": "Why did Britney Spears Phoenix show gross 40% below forecast when she was still top 10 on Billboard?",
+    "created_at": "1999-03-15T09:00:00"
+  },
+  {
+    "id": "inv_soldout_backstreet",
+    "title": "Sold-out claim mismatch — Backstreet Boys Phoenix",
+    "priority": "high",
+    "status": "pending",
+    "source": "reconciliation_agent",
+    "question": "Backstreet Boys Phoenix press release says sold out — does warehouse attendance support that?",
+    "created_at": "1999-09-19T08:30:00"
+  },
+  {
+    "id": "inv_underperform_batch",
+    "title": "Batch audit — shows below 70% forecast",
+    "priority": "medium",
+    "status": "pending",
+    "source": "scheduled_audit",
+    "question": "Flag all shows where gross is below 70% of forecast and summarize root causes.",
+    "created_at": "1999-09-20T06:00:00"
+  },
+  {
+    "id": "inv_hitl_reroute",
+    "title": "HITL required — reroute Southwest leg",
+    "priority": "critical",
+    "status": "pending",
+    "source": "tour_ops_planner",
+    "question": "Recommend rerouting the Phoenix tour leg to Denver — should we approve?",
+    "created_at": "1999-04-01T14:00:00"
+  },
+  {
+    "id": "inv_us_eu",
+    "title": "Regional comparison — US vs EU tour legs",
+    "priority": "low",
+    "status": "pending",
+    "source": "exec_request",
+    "question": "Compare US vs EU show counts in 1999 and identify routing opportunities.",
+    "created_at": "1999-10-01T10:00:00"
+  }
+]

@@ -1,0 +1,16 @@
+venue_id,name,city,country,capacity
+ven_msg,Madison Square Garden,New York,US,20789
+ven_staples,Staples Center,Los Angeles,US,20000
+ven_united,United Center,Chicago,US,23500
+ven_arena_phx,America West Arena,Phoenix,US,18422
+ven_arena_bos,TD Garden,Boston,US,19580
+ven_o2,O2 Arena,London,UK,20000
+ven_bercy,Accor Arena,Paris,FR,20300
+ven_forum,The Forum,Inglewood,US,17500
+ven_amway,Amway Center,Orlando,US,18846
+ven_las_vegas,MGM Grand Garden Arena,Las Vegas,US,17000
+ven_dallas,American Airlines Center,Dallas,US,19200
+ven_atlanta,State Farm Arena,Atlanta,US,18118
+ven_miami,FTX Arena,Miami,US,19600
+ven_seattle,Climate Pledge Arena,Seattle,US,18100
+ven_denver,Ball Arena,Denver,US,19520

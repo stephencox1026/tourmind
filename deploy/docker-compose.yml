@@ -1,0 +1,34 @@
+services:
+  api:
+    build: ..
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8504
+    ports:
+      - "8504:8504"
+    environment:
+      TOURMIND_OFFLINE: "true"
+    volumes:
+      - ../data:/app/data
+
+  ui:
+    build: ..
+    command: streamlit run ui/streamlit_app.py --server.port 8505 --server.address 0.0.0.0
+    ports:
+      - "8505:8505"
+    environment:
+      TOURMIND_API_URL: http://api:8504
+    depends_on:
+      - api
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  worker:
+    build: ..
+    command: celery -A app.tasks worker --loglevel=info
+    environment:
+      TOURMIND_REDIS_URL: redis://redis:6379/0
+      TOURMIND_OFFLINE: "true"
+    depends_on:
+      - redis

@@ -1,0 +1,26 @@
+artist_id,name,genre,country,debut_year
+art_britney,Britney Spears,Pop,US,1999
+art_backstreet,Backstreet Boys,Pop,US,1996
+art_nsync,*NSYNC,Pop,US,1998
+art_tlc,TLC,R&B,US,1991
+art_destiny,Destiny's Child,R&B,US,1997
+art_eminem,Eminem,Hip-Hop,US,1999
+art_blink,Blink-182,Rock,US,1994
+art_pearl_jam,Pearl Jam,Rock,US,1990
+art_radiohead,Radiohead,Rock,UK,1992
+art_mariah,Mariah Carey,Pop,US,1990
+art_jayz,Jay-Z,Hip-Hop,US,1996
+art_beyonce,Beyoncé,R&B,US,1997
+art_cher,Cher,Pop,US,1965
+art_santana,Santana,Rock,US,1969
+art_smash,Smash Mouth,Rock,US,1994
+art_jlo,Jennifer Lopez,Pop,US,1999
+art_ricky,Ricky Martin,Latin Pop,PR,1991
+art_christina,Christina Aguilera,Pop,US,1999
+art_matchbox,Matchbox Twenty,Rock,US,1996
+art_sugar_ray,Sugar Ray,Rock,US,1993
+art_nsync2,*NSYNC,Pop,US,1998
+art_goo,Goo Goo Dolls,Rock,US,1986
+art_brandy,Brandy,R&B,US,1994
+art_monica,Monica,R&B,US,1993
+art_shania,Shania Twain,Country,CA,1993
