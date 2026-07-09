@@ -11,14 +11,16 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
+import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
-# Cloud demo runs fully offline (no API keys required).
 os.environ.setdefault("TOURMIND_OFFLINE", "true")
+
+import streamlit as st  # noqa: E402
 
 
 def _demo_ready() -> bool:
@@ -30,21 +32,31 @@ def _demo_ready() -> bool:
 
 
 def ensure_demo() -> None:
-    """Seed offline artifacts before any Streamlit UI calls."""
     if _demo_ready():
         return
-    print("==> TourMind first boot — seeding offline demo…", flush=True)
-    from scripts.seed_demo import main as seed_demo
+    with st.spinner("First boot — seeding TourMind offline demo…"):
+        print("==> TourMind first boot — seeding offline demo…", flush=True)
+        from scripts.seed_demo import main as seed_demo
 
-    seed_demo()
+        seed_demo()
 
 
-ensure_demo()
+def _load_app() -> None:
+    ensure_demo()
+    app_path = ROOT / "ui" / "streamlit_app.py"
+    spec = importlib.util.spec_from_file_location("tourmind_streamlit_app", app_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load command center from {app_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["tourmind_streamlit_app"] = mod
+    spec.loader.exec_module(mod)
 
-_APP = ROOT / "ui" / "streamlit_app.py"
-_spec = importlib.util.spec_from_file_location("tourmind_streamlit_app", _APP)
-if _spec is None or _spec.loader is None:
-    raise RuntimeError(f"Cannot load command center from {_APP}")
-_mod = importlib.util.module_from_spec(_spec)
-sys.modules["tourmind_streamlit_app"] = _mod
-_spec.loader.exec_module(_mod)
+
+try:
+    _load_app()
+except Exception as exc:  # noqa: BLE001
+    st.set_page_config(page_title="TourMind — boot error", layout="centered")
+    st.error("TourMind failed to start on Streamlit Cloud.")
+    st.code(f"{type(exc).__name__}: {exc}")
+    st.code(traceback.format_exc())
+    raise
