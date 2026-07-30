@@ -13,6 +13,7 @@
 - **App:** _Deploy via [docs/SHIP.md](docs/SHIP.md) — paste Streamlit Cloud URL here_  
   - Repo: [`stephencox1026/tourmind`](https://github.com/stephencox1026/tourmind)  
   - Main file: `ui/cloud_app.py`
+- **How to use it:** [docs/enablement/how-to-use.html](docs/enablement/how-to-use.html) — eight-step operator walkthrough (open in a browser)
 - **Demo video (Loom):** _Add link after recording_ — script in [docs/DEMO.md](docs/DEMO.md)
 
 ### Screenshots
