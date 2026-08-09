@@ -119,7 +119,9 @@ st.markdown(
         border-right: 1px solid var(--tm-divider) !important;
         box-shadow: none !important;
     }
-    .inv-card { border:1px solid var(--tm-border); border-radius:8px; padding:0.75rem; margin-bottom:0.5rem; background: transparent; }
+    .inv-card { border:1px solid var(--tm-border); border-radius:8px; padding:0.75rem; margin-bottom:0.5rem; background: transparent; color: #f5f5f5 !important; }
+    .inv-card strong { color: #f5f5f5 !important; font-weight: 600; }
+    .inv-card small { color: #c8cdd4 !important; opacity: 1 !important; }
     .inv-selected { border-color:#3b82f6; background: rgba(33, 44, 61, 0.85); }
     .priority-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
     .kpi-row {
@@ -166,6 +168,18 @@ st.markdown(
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background-color: var(--tm-panel) !important;
         background: var(--tm-panel) !important;
+    }
+    /* Keep markdown / HTML cards readable on dark panels */
+    div[class*="st-key-panel_"] p,
+    div[class*="st-key-panel_"] span,
+    div[class*="st-key-panel_"] li,
+    div[class*="st-key-panel_"] strong,
+    div[class*="st-key-panel_"] [data-testid="stMarkdownContainer"],
+    div[class*="st-key-panel_"] [data-testid="stMarkdownContainer"] * {
+        color: #e8eaed !important;
+    }
+    div[class*="st-key-panel_"] small {
+        color: #c8cdd4 !important;
     }
     /* Investigations: fixed equal-height panels; allow scroll inside */
     .st-key-panel_queue,
@@ -974,8 +988,8 @@ with tab_investigations:
                 st.markdown(
                     f'<div class="inv-card {border}">'
                     f'<span class="priority-dot" style="background:{color}"></span>'
-                    f"<strong>{inv.title}</strong><br/>"
-                    f"<small>{queue_status_caption(inv)}</small></div>",
+                    f'<strong style="color:#f5f5f5">{inv.title}</strong><br/>'
+                    f'<small style="color:#c8cdd4">{queue_status_caption(inv)}</small></div>',
                     unsafe_allow_html=True,
                 )
                 b1, b2 = st.columns(2)

@@ -2,19 +2,22 @@
 
 [![CI](https://github.com/stephencox1026/tourmind/actions/workflows/ci.yml/badge.svg)](https://github.com/stephencox1026/tourmind/actions/workflows/ci.yml)
 
-**Project 3** — NOT a chatbot. An **operations command center** for dispatching LangGraph agent investigations, reviewing evidence, and approving high-stakes tour actions.
+**Internal ops AI with human control.** TourMind is an **operations command center**: agents investigate alerts, assemble evidence, and recommend actions — then **HITL approval gates** decide what ships. NOT a chatbot.
 
-> Portfolio Project 3 (agent orchestration + HITL). Companions: [InsightRAG](https://github.com/stephencox1026/insightrag), [DocPulse](https://github.com/stephencox1026/docpulse).
+The demo dataset is live-music tours; the transferable product is the same pattern enterprises need for internal ops, dispatch, and governed automation (investigate → evidence → approve → decision log).
+
+> Portfolio hero for Applied AI / enablement roles. Companions: [InsightRAG](https://github.com/stephencox1026/insightrag) (knowledge + SQL), [DocPulse](https://github.com/stephencox1026/docpulse) (doc AI + monitoring).
 
 ---
 
 ## Live demo
 
-- **App:** _Deploy via [docs/SHIP.md](docs/SHIP.md) — paste Streamlit Cloud URL here_  
+- **App:** _Deploy via [docs/SHIP.md](docs/SHIP.md) — after Streamlit Cloud deploy, replace this line with the `*.streamlit.app` URL_  
   - Repo: [`stephencox1026/tourmind`](https://github.com/stephencox1026/tourmind)  
   - Main file: `ui/cloud_app.py`
 - **How to use it:** [docs/enablement/how-to-use.html](docs/enablement/how-to-use.html) — eight-step operator walkthrough (open in a browser)
-- **Demo video (Loom):** _Add link after recording_ — script in [docs/DEMO.md](docs/DEMO.md)
+- **App screenshots:** [docs/enablement/app-walkthrough.html](docs/enablement/app-walkthrough.html) — annotated walkthrough of the command center UI
+- **Demo video (Loom):** _Add link after recording_ — 3–4 min operator script in [docs/DEMO.md](docs/DEMO.md)
 
 ### Screenshots
 
@@ -54,7 +57,7 @@ InsightRAG proves **retrieval + SQL**. TourMind proves **agent orchestration in 
 | FastAPI + Prometheus metrics | `app/api.py` |
 | Golden agent eval harness | `scripts/evaluate.py`, `docs/METRICS.md` |
 
-Offline eval (after `make demo && make eval`): **10/10** golden cases, **100%** jailbreak block — see [docs/METRICS.md](docs/METRICS.md).
+Offline golden-set eval (after `make demo && make eval`) currently passes the agent harness and blocks the red-team jailbreak cases — see [docs/METRICS.md](docs/METRICS.md) for numbers **and limitations**. Treat scores as harness results, not production SLA claims.
 
 ---
 
